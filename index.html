@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Artificial Intelligence | AI World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #07152e;
+    color: white;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    padding: 20px 7%;
+    background: #0b2345;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #00d4ff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+    color: #00d4ff;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    display: none;
+    min-height: 85vh;
+    animation: fade .6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* HOME */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 55px 8%;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #c7d8ed;
+}
+
+.hero img {
+    width: 380px;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #008bcb66;
+}
+
+.btn {
+    display: inline-block;
+    background: #00c8ef;
+    color: #07152e;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* COMMON SECTIONS */
+
+.page-heading {
+    text-align: center;
+    padding: 60px 15px;
+    background: linear-gradient(120deg, #102c50, #075b85);
+}
+
+.page-heading h1 {
+    font-size: 40px;
+    color: #00d4ff;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #d1dfef;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #00d4ff;
+    margin-bottom: 30px;
+}
+
+.content {
+    color: #d1dfef;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.content h2 {
+    color: #00d4ff;
+    margin: 25px 0 10px;
+}
+
+.content ul {
+    padding-left: 25px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #102c50;
+    padding: 27px;
+    border-radius: 15px;
+    border: 1px solid #174a70;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 5px 25px #00d4ff22;
+}
+
+.card h3 {
+    color: #00d4ff;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #d1dfef;
+    line-height: 1.7;
+}
+
+/* IMAGE SECTION */
+
+.ai-banner {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 25px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #0b2345;
+    color: #a9c3dc;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero img {
+        width: 290px;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">AI WORLD</div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">Home</button>
+        <button onclick="showPage('about',this)">About AI</button>
+        <button onclick="showPage('applications',this)">Applications</button>
+        <button onclick="showPage('future',this)">Future</button>
+    </nav>
+</header>
+
+<!-- PAGE 1 HOME -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-text">
+            <h1>Artificial Intelligence</h1>
+
+            <h2>Welcome to the Future of Technology</h2>
+
+            <p>
+            Artificial Intelligence (AI) is one of the most
+            powerful technologies in the modern world.
+            It enables computers and machines to learn,
+            understand, solve problems and perform tasks
+            that normally require human intelligence.
+            </p>
+
+            <button class="btn"
+            onclick="showPage('about',document.querySelectorAll('nav button')[1])">
+            Explore AI →
+            </button>
+        </div>
+
+        <img
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+        alt="Artificial Intelligence">
+
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Welcome to AI World</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Machine Learning</h3>
+                <p>Machines learn from data and improve their performance through experience.</p>
+            </div>
+
+            <div class="card">
+                <h3>Deep Learning</h3>
+                <p>Advanced AI technology inspired by the structure of the human brain.</p>
+            </div>
+
+            <div class="card">
+                <h3>Robotics</h3>
+                <p>AI helps robots understand their surroundings and perform tasks.</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- PAGE 2 ABOUT AI -->
+
+<section id="about" class="page">
+
+    <div class="page-heading">
+        <h1>About Artificial Intelligence</h1>
+        <p>Understanding the Technology Behind Smart Machines</p>
+    </div>
+
+    <div class="container content">
+
+        <h2>What is Artificial Intelligence?</h2>
+
+        <p>
+        Artificial Intelligence is a branch of computer science
+        that focuses on developing intelligent machines.
+        These machines can perform tasks such as learning,
+        reasoning, problem-solving and understanding language.
+        AI is used in smartphones, computers, healthcare,
+        education and many other fields.
+        </p>
+
+        <img class="ai-banner"
+        src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200"
+        alt="AI Technology">
+
+        <h2>History of AI</h2>
+
+        <p>
+        The term Artificial Intelligence was introduced by
+        John McCarthy in 1956 at the Dartmouth Conference.
+        Since then, AI has developed from basic computer
+        programs into advanced technologies such as
+        machine learning, deep learning and generative AI.
+        </p>
+
+        <h2>Types of Artificial Intelligence</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>1. Narrow AI</h3>
+                <p>
+                Narrow AI is designed to perform specific tasks.
+                Examples include voice assistants, face recognition
+                and recommendation systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>2. General AI</h3>
+                <p>
+                General AI is a theoretical concept of machines
+                capable of performing a wide range of intellectual
+                tasks like humans.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>3. Super AI</h3>
+                <p>
+                Super AI is a hypothetical concept in which
+                machine intelligence exceeds human intelligence.
+                </p>
+            </div>
+
+        </div>
+
+        <h2>How Does AI Work?</h2>
+
+        <p>
+        Artificial Intelligence works by collecting data,
+        processing information, identifying patterns and
+        generating results using algorithms.
+        Machine Learning and Deep Learning are important
+        technologies used in modern AI systems.
+        </p>
+
+        <h2>Important Technologies of AI</h2>
+
+        <ul>
+            <li>Machine Learning</li>
+            <li>Deep Learning</li>
+            <li>Natural Language Processing</li>
+            <li>Computer Vision</li>
+            <li>Neural Networks</li>
+            <li>Generative AI</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- PAGE 3 APPLICATIONS -->
+
+<section id="applications" class="page">
+
+    <div class="page-heading">
+        <h1>Applications of AI</h1>
+        <p>Artificial Intelligence in Everyday Life</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="section-title">Where is AI Used?</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Healthcare</h3>
+                <p>
+                AI helps doctors analyze medical images,
+                monitor patients and support medical research.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Education</h3>
+                <p>
+                AI supports personalized learning,
+                virtual tutors and automated learning systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Banking</h3>
+                <p>
+                AI helps detect unusual transactions,
+                prevent fraud and improve customer service.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Agriculture</h3>
+                <p>
+                AI helps farmers monitor crops,
+                predict weather and improve farming decisions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Transportation</h3>
+                <p>
+                AI is used in traffic prediction,
+                route planning and driver assistance systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Entertainment</h3>
+                <p>
+                AI recommends movies, music and videos
+                based on user interests.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Business</h3>
+                <p>
+                AI supports customer service,
+                business analysis and automation.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Robotics</h3>
+                <p>
+                AI allows robots to understand information
+                and perform intelligent tasks.
+                </p>
+            </div>
+
+        </div>
+
+        <img class="ai-banner"
+        src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200"
+        alt="AI Robot">
+
+    </div>
+
+</section>
+
+<!-- PAGE 4 FUTURE -->
+
+<section id="future" class="page">
+
+    <div class="page-heading">
+        <h1>The Future of AI</h1>
+        <p>Building a Smarter and Better Tomorrow</p>
+    </div>
+
+    <div class="container content">
+
+        <h2>Advantages of AI</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Automation</h3>
+                <p>AI can automate repetitive tasks and save time.</p>
+            </div>
+
+            <div class="card">
+                <h3>Accuracy</h3>
+                <p>AI can help identify patterns and reduce certain types of errors.</p>
+            </div>
+
+            <div class="card">
+                <h3>Availability</h3>
+                <p>AI systems can operate continuously without human fatigue.</p>
+            </div>
+
+            <div class="card">
+                <h3>Productivity</h3>
+                <p>AI can improve efficiency in many industries.</p>
+            </div>
+
+        </div>
+
+        <h2>Disadvantages of AI</h2>
+
+        <ul>
+            <li>High development and maintenance costs.</li>
+            <li>Privacy and data security concerns.</li>
+            <li>May affect certain job opportunities.</li>
+            <li>AI can generate incorrect information.</li>
+            <li>Requires human monitoring and responsible use.</li>
+        </ul>
+
+        <h2>Future Scope of AI</h2>
+
+        <p>
+        Artificial Intelligence has a promising future.
+        It is expected to support advancements in healthcare,
+        education, scientific research, smart cities,
+        robotics and environmental protection.
+        Responsible AI development will be important
+        for society.
+        </p>
+
+        <img class="ai-banner"
+        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200"
+        alt="Future Technology">
+
+        <h2>Conclusion</h2>
+
+        <p>
+        Artificial Intelligence is transforming the modern world.
+        It provides new opportunities to improve human life
+        and solve complex problems. Although AI has several
+        advantages, it also creates challenges related to
+        privacy, employment and security. Therefore,
+        AI should be developed and used responsibly.
+        AI is not just the technology of today; it is
+        an important part of our future.
+        </p>
+
+        <h2>Thank You</h2>
+
+        <p>
+        Thank you for exploring the world of Artificial
+        Intelligence. Keep learning and keep innovating!
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>AI WORLD</h3>
+    <p>Artificial Intelligence – Exploring the Future</p>
+    <p>© 2026 AI Mini Project | All Rights Reserved</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageId, button) {
+
+    // Hide all pages
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    // Show selected page
+    document.getElementById(pageId).classList.add('active');
+
+    // Update navigation
+    let buttons = document.querySelectorAll('nav button');
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    // Scroll to top
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+</script>
+
+</body>
+</html>
